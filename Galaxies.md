@@ -83,8 +83,8 @@ Create another json file under `assets/yourmodid/models/celestial/galaxy_backgro
 This points to a texture of your choosing that will be used for the background image in the light speed travel menu.
 
 This texture MUST be:
-~ a square
-~ a minimum of 210 pixels
-~ a maximum of 1024 pixels
+* a square
+* a minimum of 210 pixels
+* a maximum of 1024 pixels
 
 Note: based on the size of the texture and how densely-populated your galaxy is, you may want to adjust the gui scale (set through the galaxy registry above).
