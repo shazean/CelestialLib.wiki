@@ -8,6 +8,8 @@ And create a code reference to your dimension:
 
 	public static final ResourceKey<Level> EXAMPLE_DIMENSION = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(YOURMODID, “example_dimension"));
 
+Lastly, don't forget to add your dimension and its name to your lang file.
+
 # Planet Object
 
 Much like with galaxies, its time to create a registry and add your planet to it.
