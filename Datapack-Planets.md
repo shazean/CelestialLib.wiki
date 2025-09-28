@@ -1,0 +1,3 @@
+CelestialLib includes the ability to add planets via datapacks (note: datapack planets will work via regular space travel, but not with light speed travel).  However, because this is a library mod and not a complete mod in itself, in order to add/use datapack planets, you'll need to do it through the mod built off of CelestialLib.
+
+To date, the only such mod is Celestial Exploration.  See the wiki [here](https://github.com/shazean/CelestialExploration/wiki/How-to-Set-Up-Custom-Datapack-Planets) for adding datapack planets through Celestial Exploration.
