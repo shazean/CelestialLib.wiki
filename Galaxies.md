@@ -7,6 +7,8 @@ Next, it’s useful to create a reference to the dimension within code, like so:
 
 	public static final ResourceKey<Level> EXAMPLE_DIMENSION = ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(MODID, “example_dimension"));
 
+Lastly, don't forget to add your dimension and its name to your lang file.
+
 # Galaxy Object
 
 Next, we’ll set up a galaxy registry.  This works exactly like any other registry.  
