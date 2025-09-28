@@ -158,15 +158,36 @@ Note: based on the size of the texture and how densely-populated your galaxy is,
 
 `PlanetIconProvider` and `PlanetIcon.builder()` can be used for datagen if desired.
 
+# Custom Sky Renderer
+
+To create a custom sky for your planet, you’ll need to make a custom sky handler.
+
+First, create a new class and extend `AbstractSkyHandler` and override the `render` method.  Be sure to call `super`.
+
+Now, from here, you can add whatever you want to this method to totally customize your sky… But to help you out, there’s a handful of helper methods already set up to do a few fun things.
+
+	renderStars
+	renderVanillaSun
+	renderSun
+	renderMoon
+	renderMilkyWay
+	renderRings
+
+Most of these are fairly self-explanatory.  Some of them have multiple method options.
+
+Or you can write your own, and use these as examples.
+
 # Other/Customization
 ## Moons
 Adding a moon is identical to adding a planet with a few caveats.
 
-First, when creating the registry object, create a new instance of `Moon()` instead of `Planet()`.
+First, when creating the registry object, create a new instance of `Moon()` instead of `Planet()`. You will need to pass in what planet the moon is associated with.
 
 Second, ideally add the moon structure using the same structure file as the planet, instead of creating an additional structure.  This means the `x`/`z` values for the moon will be the same as the planet.  Depending on the size of the structure, you may need to make use of jigsaw blocks.  Be sure to adjust the size under config in your `configured_structure_feature` file to match how many layers deep your jigsaw is!
 
 Third, make sure the moon structure is made of distinct blocks from the planet.  I.e. if the planet structure is made of stone and deepslate, perhaps the moon structure should be made of cobblestone or sandstone instead.  Remember that these blocks only need to represent the planet/moon and do not need to be exactly what the dimension is made of!  If you do not have distinct blocks, attempting to travel to the moon from space may result in you traveling to the planet instead!
+
+Note that moons do not show up in the light speed travel menu, and do _not_ require a planet icon file.
 
 ## Biome Tags
 If your planet’s biomes are set to cold temperatures, but the precipitation is supposed to be none, add the biomes to the tag `#celestiallib:no_snow_biomes`.  Otherwise, even if snow isn’t falling from the sky, snow blocks will still accumulate on the surface!
