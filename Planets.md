@@ -78,7 +78,8 @@ First up, you’ll want to create a structure.  For the most part, do this as yo
 			"start_pool": "YOURMODID:STARTPOOL",
 			"size": 2,
 			“x": YOURVALUEHERE,
-			"z": YOURVALUEHERE
+			"z": YOURVALUEHERE,
+			"galaxy": "MODID:YOURGALAXY"
 			},
 		"biomes": “#YOURMODID:YOURBIOMETAG",
 		"adapt_noise": false,
@@ -88,6 +89,8 @@ First up, you’ll want to create a structure.  For the most part, do this as yo
 This step is important!  Do not modify the `type` value!  Set your start pool and biome tag as you would otherwise.
 
 `x` and `z` will set the actual coordinates of where your planet spawns.  Specifically, these values are multiplied by your galaxy scale (set in galaxy data, or defaulted to 10) to get the chunk coordinates of your planet.
+
+`galaxy` should refer to the galaxy that this planet belongs in.
 
 In your start pool, if you want to use a pre-existing structure instead of providing your own, the available options are:
 
@@ -109,15 +112,14 @@ Create a json file under `data/yourmodid/celestial/structures/planet` with the n
 			"z": YOURVALUEHERE
 		},
 		"blocks": [
-			"MODID:BLOCK",
-			"MODID:BLOCK2",
-			etc.
+			"MODID:BLOCKONE",
+			"MODID:BLOCKTWO"
 		]
 	}
 
 The `x` and `z` values here should be identical to the ones you just set in the structure file.
 
-`blocks` should be filled with an array of all blocks that your structure is composed of.
+`blocks` should be filled with an array of all blocks that your structure is composed of.  It can be as many blocks as necessary.
 
 This now allows travel to a planet from space.
 
@@ -132,9 +134,12 @@ Now it’s time to set up travel from a planet to your galaxy.  Create another j
 	"space_chunk_coordinates": {
 		"x": YOURVALUEHERE,
 		"z": YOURVALUEHERE
-	}
+	},
+	"galaxy": "MODID:YOURGALAXY"
 
 Again, these are the same `x` and `z` values set in the previous step.
+
+`galaxy` should be the galaxy this planet belongs in.  It should be the same as what was set above!
 
 For datagen, use `SpaceTravelProvider` and `SpaceTravel.builder()` if desired.
 
